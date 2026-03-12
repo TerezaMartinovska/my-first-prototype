@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firemní sportovní výzvy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Minimální prototyp</p>
+          <h1>Firemní sportovní výzvy</h1>
+        </div>
+        <div id="sessionPanel" class="session-panel"></div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-main">
+          <div id="authView"></div>
+          <div id="appView" class="hidden">
+            <div id="viewTabs" class="view-tabs"></div>
+            <section id="overviewPage">
+              <section class="overview">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Krok 1</p>
+                    <h2>Přehled výzev</h2>
+                  </div>
+                </div>
+                <div id="challengeList" class="challenge-grid"></div>
+              </section>
+
+              <section id="challengeDetail" class="detail-view"></section>
+            </section>
+
+            <section id="personalPage" class="hidden"></section>
+          </div>
+        </section>
+
+        <aside class="panel panel-side">
+          <section>
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Krok 2</p>
+                <h2>Leaderboard</h2>
+              </div>
+            </div>
+            <div id="leaderboard"></div>
+          </section>
+
+          <section class="sidebar-section sidebar-section-compact">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Aktivity</p>
+                <h2>Poslední zápisy</h2>
+              </div>
+            </div>
+            <div id="recentActivities"></div>
+          </section>
+
+          <section class="sidebar-section sidebar-section-compact">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Transparentnost</p>
+                <h2>Auditní stopa</h2>
+              </div>
+            </div>
+            <div id="auditLog"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
