@@ -3,15 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Firemní sportovní výzvy</title>
+    <title>Sportovně-kulturní výzvu</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <div class="page-frame">
+      <div class="app-shell">
       <header class="topbar">
-        <div>
-          <p class="eyebrow">Minimální prototyp</p>
-          <h1>Firemní sportovní výzvy</h1>
+        <div class="brand-group">
+          <div class="logo-mark">SC</div>
+          <div>
+          <p class="eyebrow">Interaktivní prototyp</p>
+          <h1>Sportovně-kulturní výzvu</h1>
+          <p class="topbar-subtitle">Přehled výzev, osobní dashboard a živé pořadí v jednom rozhraní.</p>
+          </div>
         </div>
         <div id="sessionPanel" class="session-panel"></div>
       </header>
@@ -21,21 +26,23 @@
           <div id="authView"></div>
           <div id="appView" class="hidden">
             <div id="viewTabs" class="view-tabs"></div>
+            <section id="decisionPage" class="hidden"></section>
             <section id="overviewPage">
+              <section id="challengeDetail" class="detail-view"></section>
+
               <section class="overview">
                 <div class="section-heading">
                   <div>
-                    <p class="eyebrow">Krok 1</p>
-                    <h2>Přehled výzev</h2>
+                    <p class="eyebrow">Krok 2</p>
+                    <h2>Další přehled</h2>
                   </div>
                 </div>
                 <div id="challengeList" class="challenge-grid"></div>
               </section>
-
-              <section id="challengeDetail" class="detail-view"></section>
             </section>
 
             <section id="personalPage" class="hidden"></section>
+            <section id="adminPage" class="hidden"></section>
           </div>
         </section>
 
@@ -43,7 +50,7 @@
           <section>
             <div class="section-heading compact">
               <div>
-                <p class="eyebrow">Krok 2</p>
+                <p class="eyebrow">Krok 3</p>
                 <h2>Leaderboard</h2>
               </div>
             </div>
@@ -71,8 +78,9 @@
           </section>
         </aside>
       </main>
+      </div>
     </div>
 
     <script src="app.js"></script>
   </body>
-  </html>
+</html>

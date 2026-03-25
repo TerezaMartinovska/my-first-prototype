@@ -41,8 +41,6 @@ Prototyp aktuálně pokrývá hlavní uživatelský tok z PRD:
 - Účastník po přihlášení do výzvy získá vlastní dashboard.
 - Dashboard obsahuje:
   - osobní body, pořadí a počet zápisů
-  - osobní výzvu s vlastním cílem
-  - vyhodnocení cíle jako průběžné plnění
   - formulář pro zadání aktivit
   - vlastní zápisy
   - srovnání s ostatními přes jednoduchý graf

@@ -47,13 +47,32 @@ const state = {
   sessionUserId: null,
   selectedChallengeId: "summer-2026",
   currentView: "overview",
-  personalGoals: {
-    "u2:summer-2026": { targetPoints: 80, note: "Chci se dostat do top 2 a držet tempo každý týden." }
+  adminSelectedParticipantId: null,
+  accessChoices: {},
+  catalogOverrides: {},
+  weeklyBonuses: {
+    "summer-2026": {
+      weekLabel: "17. - 23. března 2026",
+      activityType: "run",
+      bonusPoints: 12,
+      note: "Za každý první běh v týdnu získáš jednorázový bonus navíc."
+    },
+    "winter-2025": {
+      weekLabel: "Archivní bonus",
+      activityType: "cross-country",
+      bonusPoints: 10,
+      note: "Historický přehled bonusové aktivity z uzavřené výzvy."
+    }
   },
   users: [
-    { id: "u1", name: "Tereza Martinovská", role: "participant", avatar: "TM", color: "#0f766e" },
-    { id: "u2", name: "Petr Novák", role: "participant", avatar: "PN", color: "#2563eb" },
-    { id: "u3", name: "Jana Králová", role: "admin", avatar: "JK", color: "#b45309" }
+    { id: "u1", name: "Tereza Martinovská", role: "participant", avatar: "TM", color: "#0f766e", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" },
+    { id: "u2", name: "Petr Novák", role: "participant", avatar: "PN", color: "#2563eb", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" },
+    { id: "u3", name: "Jana Králová", role: "admin", avatar: "JK", color: "#b45309", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80" },
+    { id: "u4", name: "Lucie Dvořáková", role: "participant", avatar: "LD", color: "#7c3aed", photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=200&q=80" },
+    { id: "u5", name: "Martin Svoboda", role: "participant", avatar: "MS", color: "#dc2626", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" },
+    { id: "u6", name: "Eva Procházková", role: "participant", avatar: "EP", color: "#0891b2", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" },
+    { id: "u7", name: "David Kučera", role: "participant", avatar: "DK", color: "#16a34a", photo: "https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=200&q=80" },
+    { id: "u8", name: "Klára Benešová", role: "participant", avatar: "KB", color: "#ea580c", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80" }
   ],
   challenges: [
     {
@@ -64,7 +83,7 @@ const state = {
       start: "2026-03-01",
       end: "2026-04-15",
       rules: "Aktivity lze zapisovat pouze v rámci trvání výzvy. Nepovolené aktivity nejsou dostupné.",
-      participantIds: ["u2", "u3"]
+      participantIds: ["u2", "u3", "u4", "u5", "u6", "u7", "u8"]
     },
     {
       id: "winter-2025",
@@ -97,6 +116,106 @@ const state = {
       date: "2026-03-09",
       createdAt: "2026-03-09 20:10",
       createdBy: "u3"
+    },
+    {
+      id: "a5",
+      challengeId: "summer-2026",
+      userId: "u4",
+      type: "swim",
+      value: 2.4,
+      date: "2026-03-10",
+      createdAt: "2026-03-10 07:35",
+      createdBy: "u4"
+    },
+    {
+      id: "a6",
+      challengeId: "summer-2026",
+      userId: "u4",
+      type: "hiking",
+      value: 11,
+      date: "2026-03-11",
+      createdAt: "2026-03-11 19:20",
+      createdBy: "u4"
+    },
+    {
+      id: "a7",
+      challengeId: "summer-2026",
+      userId: "u5",
+      type: "road-bike",
+      value: 24,
+      date: "2026-03-11",
+      createdAt: "2026-03-11 18:40",
+      createdBy: "u5"
+    },
+    {
+      id: "a8",
+      challengeId: "summer-2026",
+      userId: "u5",
+      type: "concert",
+      value: 1,
+      date: "2026-03-09",
+      createdAt: "2026-03-09 21:10",
+      createdBy: "u5"
+    },
+    {
+      id: "a9",
+      challengeId: "summer-2026",
+      userId: "u6",
+      type: "dance",
+      value: 80,
+      date: "2026-03-10",
+      createdAt: "2026-03-10 18:00",
+      createdBy: "u6"
+    },
+    {
+      id: "a10",
+      challengeId: "summer-2026",
+      userId: "u6",
+      type: "wellness",
+      value: 1,
+      date: "2026-03-12",
+      createdAt: "2026-03-12 20:10",
+      createdBy: "u6"
+    },
+    {
+      id: "a11",
+      challengeId: "summer-2026",
+      userId: "u7",
+      type: "run",
+      value: 14,
+      date: "2026-03-12",
+      createdAt: "2026-03-12 06:55",
+      createdBy: "u7"
+    },
+    {
+      id: "a12",
+      challengeId: "summer-2026",
+      userId: "u7",
+      type: "team-sport",
+      value: 120,
+      date: "2026-03-08",
+      createdAt: "2026-03-08 19:30",
+      createdBy: "u7"
+    },
+    {
+      id: "a13",
+      challengeId: "summer-2026",
+      userId: "u8",
+      type: "book",
+      value: 1,
+      date: "2026-03-07",
+      createdAt: "2026-03-07 20:15",
+      createdBy: "u8"
+    },
+    {
+      id: "a14",
+      challengeId: "summer-2026",
+      userId: "u8",
+      type: "mid-workout",
+      value: 75,
+      date: "2026-03-11",
+      createdAt: "2026-03-11 07:10",
+      createdBy: "u8"
     },
     {
       id: "a3",
@@ -141,8 +260,10 @@ const authView = document.querySelector("#authView");
 const appView = document.querySelector("#appView");
 const sessionPanel = document.querySelector("#sessionPanel");
 const viewTabs = document.querySelector("#viewTabs");
+const decisionPage = document.querySelector("#decisionPage");
 const overviewPage = document.querySelector("#overviewPage");
 const personalPage = document.querySelector("#personalPage");
+const adminPage = document.querySelector("#adminPage");
 const challengeList = document.querySelector("#challengeList");
 const challengeDetail = document.querySelector("#challengeDetail");
 const leaderboard = document.querySelector("#leaderboard");
@@ -153,12 +274,21 @@ function getUser(userId) {
   return state.users.find((user) => user.id === userId);
 }
 
+function createAvatarMarkup(user, sizeClass = "") {
+  const className = ["avatar", sizeClass].filter(Boolean).join(" ");
+  if (user.photo) {
+    return `<span class="${className} avatar-photo-shell" style="background:${user.color}"><img class="avatar-photo" src="${user.photo}" alt="${user.name}" /></span>`;
+  }
+
+  return `<span class="${className}" style="background:${user.color}">${user.avatar}</span>`;
+}
+
 function getChallenge(challengeId) {
   return state.challenges.find((challenge) => challenge.id === challengeId);
 }
 
 function getCatalog(challenge) {
-  return activityCatalog[challenge.type];
+  return state.catalogOverrides[challenge.id] ?? activityCatalog[challenge.type];
 }
 
 function getActivityConfig(challenge, activityType) {
@@ -191,6 +321,10 @@ function isParticipant(challengeId, userId) {
 
 function getChallengeActivities(challengeId) {
   return state.activities.filter((activity) => activity.challengeId === challengeId);
+}
+
+function isAdmin(userId = state.sessionUserId) {
+  return getUser(userId)?.role === "admin";
 }
 
 function getLeaderboard(challengeId) {
@@ -305,12 +439,84 @@ function groupCatalogItems(challenge) {
   }, {});
 }
 
-function getPersonalGoalKey(userId, challengeId) {
+function splitCatalogColumns(challenge) {
+  return getCatalog(challenge).reduce(
+    (columns, item) => {
+      const isCulture = item.category.toLowerCase().includes("kultura") || item.key === "book";
+      if (isCulture) {
+        columns.culture.push(item);
+      } else {
+        columns.sport.push(item);
+      }
+      return columns;
+    },
+    { sport: [], culture: [] }
+  );
+}
+
+function getAccessChoiceKey(userId, challengeId) {
   return `${userId}:${challengeId}`;
 }
 
-function getPersonalGoal(userId, challengeId) {
-  return state.personalGoals[getPersonalGoalKey(userId, challengeId)] ?? null;
+function getAccessChoice(userId, challengeId) {
+  return state.accessChoices[getAccessChoiceKey(userId, challengeId)] ?? null;
+}
+
+function requiresAccessDecision() {
+  if (!state.sessionUserId) {
+    return false;
+  }
+
+  const challenge = getChallenge(state.selectedChallengeId);
+  if (!challenge || challenge.state !== "active") {
+    return false;
+  }
+
+  if (isParticipant(challenge.id, state.sessionUserId)) {
+    return false;
+  }
+
+  return !getAccessChoice(state.sessionUserId, challenge.id);
+}
+
+function getWeeklyBonus(challengeId) {
+  return state.weeklyBonuses[challengeId] ?? null;
+}
+
+function getDashboardMetrics(challengeId, userId) {
+  const challenge = getChallenge(challengeId);
+  const leaderboardRows = getLeaderboard(challengeId);
+  const joined = isParticipant(challenge.id, userId);
+  const personalRank = leaderboardRows.findIndex((entry) => entry.user.id === userId) + 1;
+  const personalPoints = leaderboardRows.find((entry) => entry.user.id === userId)?.points ?? 0;
+  const personalMedal = getMedalForRank(personalRank);
+  const userActivities = getUserChallengeActivities(challenge.id, userId)
+    .sort((a, b) => new Date(`${b.date}T00:00:00`) - new Date(`${a.date}T00:00:00`));
+  const chartMax = Math.max(...leaderboardRows.map((entry) => entry.points), 1);
+
+  return {
+    challenge,
+    joined,
+    leaderboardRows,
+    personalRank,
+    personalPoints,
+    personalMedal,
+    userActivities,
+    chartMax
+  };
+}
+
+function getAdminSelectedParticipant(challengeId) {
+  const challenge = getChallenge(challengeId);
+  if (!challenge || !state.adminSelectedParticipantId) {
+    return null;
+  }
+
+  if (!challenge.participantIds.includes(state.adminSelectedParticipantId)) {
+    return null;
+  }
+
+  return getUser(state.adminSelectedParticipantId);
 }
 
 function getMedalForRank(rank) {
@@ -321,19 +527,25 @@ function getMedalForRank(rank) {
 }
 
 function renderViewTabs() {
-  if (!state.sessionUserId) {
+  if (!state.sessionUserId || requiresAccessDecision()) {
     viewTabs.innerHTML = "";
     return;
   }
 
   const challenge = getChallenge(state.selectedChallengeId);
   const canAccessPersonalDashboard = isParticipant(challenge.id, state.sessionUserId);
+  const adminUser = isAdmin();
   const tabs = [
     { id: "overview", label: "Přehled výzvy" },
-    ...(canAccessPersonalDashboard ? [{ id: "personal", label: "Můj dashboard" }] : [])
+    ...(adminUser ? [{ id: "admin", label: "Administrace" }] : []),
+    ...(canAccessPersonalDashboard ? [{ id: "personal", label: adminUser ? "Můj pohled" : "Můj dashboard" }] : [])
   ];
 
   if (!canAccessPersonalDashboard && state.currentView === "personal") {
+    state.currentView = adminUser ? "admin" : "overview";
+  }
+
+  if (!adminUser && state.currentView === "admin") {
     state.currentView = "overview";
   }
 
@@ -370,7 +582,10 @@ function renderAuth() {
           Uživatel
           <select name="userId">
             ${state.users
-              .map((user) => `<option value="${user.id}">${user.name} (${user.role})</option>`)
+              .map(
+                (user) =>
+                  `<option value="${user.id}" ${user.role === "admin" ? "selected" : ""}>${user.name} (${user.role})</option>`
+              )
               .join("")}
           </select>
         </label>
@@ -381,7 +596,9 @@ function renderAuth() {
 
   document.querySelector("#loginForm").addEventListener("submit", (event) => {
     event.preventDefault();
-    state.sessionUserId = new FormData(event.currentTarget).get("userId");
+    const userId = String(new FormData(event.currentTarget).get("userId"));
+    state.sessionUserId = userId;
+    state.currentView = isAdmin(userId) ? "admin" : "overview";
     render();
   });
 }
@@ -393,66 +610,149 @@ function renderSession() {
   }
 
   const user = getUser(state.sessionUserId);
+  const canAccessPersonalDashboard = isParticipant(state.selectedChallengeId, state.sessionUserId);
+  const adminUser = isAdmin();
   sessionPanel.innerHTML = `
-    <div class="score-card">
-      <div class="inline-row">
-        <span class="avatar" style="background:${user.color}">${user.avatar}</span>
-        <div>
-          <p><strong>${user.name}</strong></p>
-          <p class="muted">${user.role === "admin" ? "Administrátor" : "Účastník"}</p>
-        </div>
-      </div>
-      <div class="button-row">
-        <button class="secondary" id="logoutButton">Odhlásit</button>
+    <div class="profile-menu">
+      <button class="profile-trigger" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
+        ${createAvatarMarkup(user)}
+        <span class="profile-meta">
+          <strong>${user.name}</strong>
+          <span class="profile-role">${user.role === "admin" ? "Administrátor" : "Účastník"}</span>
+        </span>
+        <span class="profile-chevron">▾</span>
+      </button>
+      <div class="profile-dropdown hidden" id="profileDropdown">
+        ${
+          adminUser
+            ? `<button class="profile-action secondary" id="adminViewButton" type="button">Administrace</button>`
+            : ""
+        }
+        <button class="profile-action secondary" id="dashboardButton" type="button" ${canAccessPersonalDashboard ? "" : "disabled"}>
+          ${adminUser ? "Můj účastnický pohled" : "Můj dashboard"}
+        </button>
+        <button class="profile-action secondary" id="logoutButton" type="button">Odhlásit</button>
       </div>
     </div>
   `;
 
-  document.querySelector("#logoutButton").addEventListener("click", () => {
+  const profileMenuButton = document.querySelector("#profileMenuButton");
+  const profileDropdown = document.querySelector("#profileDropdown");
+  const adminViewButton = document.querySelector("#adminViewButton");
+  const dashboardButton = document.querySelector("#dashboardButton");
+  const logoutButton = document.querySelector("#logoutButton");
+
+  const closeMenu = () => {
+    profileDropdown.classList.add("hidden");
+    profileMenuButton.setAttribute("aria-expanded", "false");
+  };
+
+  profileMenuButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isHidden = profileDropdown.classList.contains("hidden");
+    profileDropdown.classList.toggle("hidden", !isHidden);
+    profileMenuButton.setAttribute("aria-expanded", isHidden ? "true" : "false");
+  });
+
+  adminViewButton?.addEventListener("click", () => {
+    state.currentView = "admin";
+    closeMenu();
+    render();
+  });
+
+  dashboardButton?.addEventListener("click", () => {
+    if (!canAccessPersonalDashboard) {
+      return;
+    }
+
+    state.currentView = "personal";
+    closeMenu();
+    render();
+  });
+
+  logoutButton.addEventListener("click", () => {
     state.sessionUserId = null;
+    state.currentView = "overview";
+    closeMenu();
+    render();
+  });
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!sessionPanel.contains(event.target)) {
+        closeMenu();
+      }
+    },
+    { once: true }
+  );
+}
+
+function renderDecisionPage() {
+  if (!state.sessionUserId || !requiresAccessDecision()) {
+    decisionPage.innerHTML = "";
+    return;
+  }
+
+  const challenge = getChallenge(state.selectedChallengeId);
+  const user = getUser(state.sessionUserId);
+
+  decisionPage.innerHTML = `
+    <section class="decision-step">
+      <div class="decision-hero">
+        <p class="eyebrow">Krok 1</p>
+        <h2>Jak chceš pokračovat po přihlášení?</h2>
+        <p class="muted">
+          ${user.name}, právě ses přihlásil(a) přes Slack do ${challenge.title}. Vyber si, jestli se chceš do výzvy aktivně zapojit,
+          nebo si ji zatím jen projít v režimu náhledu.
+        </p>
+      </div>
+
+      <div class="decision-options">
+        <button class="decision-card decision-card-primary" id="joinDecisionButton" type="button">
+          <span class="decision-icon">🏅</span>
+          <span class="decision-copy">
+            <strong>Zapojit se do výzvy</strong>
+            <span>Odemkneš si dashboard, osobní cíle, zapisování aktivit a plné zapojení do pořadí.</span>
+          </span>
+        </button>
+
+        <button class="decision-card decision-card-secondary" id="viewerDecisionButton" type="button">
+          <span class="decision-icon">👁️</span>
+          <span class="decision-copy">
+            <strong>Pouze náhled výzvy</strong>
+            <span>Zůstaneš v režimu prohlížení. Uvidíš přehled, pravidla i leaderboard, ale bez vlastního dashboardu.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+  `;
+
+  document.querySelector("#joinDecisionButton").addEventListener("click", () => {
+    challenge.participantIds.push(user.id);
+    state.accessChoices[getAccessChoiceKey(user.id, challenge.id)] = "participant";
+    state.auditLog.unshift({
+      id: crypto.randomUUID(),
+      challengeId: challenge.id,
+      actorId: user.id,
+      message: `${user.name} se připojil(a) do aktivní výzvy`,
+      createdAt: `${today} 12:00`
+    });
+    state.currentView = "overview";
+    render();
+  });
+
+  document.querySelector("#viewerDecisionButton").addEventListener("click", () => {
+    state.accessChoices[getAccessChoiceKey(user.id, challenge.id)] = "viewer";
     state.currentView = "overview";
     render();
   });
 }
 
 function renderChallengeList() {
-  const activeChallenges = state.challenges.filter((challenge) => challenge.state === "active");
   const archivedChallenges = state.challenges.filter((challenge) => challenge.state !== "active");
 
-  const challengeCard = (challenge, featured = false) => {
-      const selected = challenge.id === state.selectedChallengeId;
-      const activeClass = challenge.state === "active" ? "active" : "archived";
-      const remaining = challenge.state === "active" ? `${daysRemaining(challenge.end)} dní zbývá` : "Archiv pouze pro čtení";
-      const typeBadgeClass = challenge.type === "summer" ? "summer" : "winter";
-      const typeBadgeLabel = challenge.type === "summer" ? "Letní výzva" : "Zimní výzva";
-      return `
-        <button class="challenge-card ${activeClass} ${featured ? "featured" : ""}" data-challenge-id="${challenge.id}">
-          <div class="badge-row">
-            ${createBadge(typeBadgeLabel, typeBadgeClass)}
-            ${createBadge(getStateLabel(challenge.state), challenge.state === "active" ? "" : "warning")}
-          </div>
-          <h3>${challenge.title}</h3>
-          <p class="muted">${formatDate(challenge.start)} - ${formatDate(challenge.end)}</p>
-          <p>${remaining}</p>
-          <p class="muted">${selected ? "Právě zobrazeno" : "Otevře detail výzvy"}</p>
-        </button>
-      `;
-    };
-
   challengeList.innerHTML = `
-    <section class="challenge-section challenge-section-primary">
-      <div class="section-heading compact">
-        <div>
-          <p class="eyebrow">Aktuální</p>
-          <h3>Právě probíhající výzva</h3>
-        </div>
-        <p class="muted">Tohle je hlavní místo pro zapojení a zapisování aktivit.</p>
-      </div>
-      <div class="challenge-featured-grid">
-        ${activeChallenges.map((challenge) => challengeCard(challenge, true)).join("")}
-      </div>
-    </section>
-
     <section class="challenge-section challenge-section-archive">
       <div class="section-heading compact">
         <div>
@@ -461,15 +761,20 @@ function renderChallengeList() {
         </div>
         <p class="muted">Starší výzvy jsou pouze pro čtení.</p>
       </div>
-      <div class="archive-shell">
-        <div class="challenge-grid challenge-grid-archive">
-        ${
-          archivedChallenges.length
-            ? archivedChallenges.map((challenge) => challengeCard(challenge)).join("")
-            : `<div class="empty-state">Zatím tu není žádná historická výzva.</div>`
-        }
-        </div>
-      </div>
+      ${
+        archivedChallenges.length
+          ? `
+            <button class="archive-link-card" id="openArchiveButton" type="button">
+              <span class="archive-link-icon">🗂️</span>
+              <span class="archive-link-copy">
+                <strong>Otevřít archiv výzev</strong>
+                <span>Máš k dispozici ${archivedChallenges.length} historick${archivedChallenges.length === 1 ? "ou výzvu" : "é výzvy"} pro zpětný náhled a kontrolu výsledků.</span>
+              </span>
+              <span class="archive-link-arrow">→</span>
+            </button>
+          `
+          : `<div class="empty-state">Zatím tu není žádná historická výzva.</div>`
+      }
     </section>
   `;
 
@@ -479,13 +784,20 @@ function renderChallengeList() {
       render();
     });
   });
+
+  document.querySelector("#openArchiveButton")?.addEventListener("click", () => {
+    state.selectedChallengeId = archivedChallenges[0].id;
+    render();
+    document.querySelector("#challengeDetail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 function renderChallengeDetail() {
   const challenge = getChallenge(state.selectedChallengeId);
   const currentUser = getUser(state.sessionUserId);
   const joined = isParticipant(challenge.id, currentUser.id);
-  const showJoinDecision = challenge.state === "active" && !joined;
+  const isAdmin = currentUser.role === "admin";
+  const weeklyBonus = getWeeklyBonus(challenge.id);
   const scoringRules = getCatalog(challenge)
     .map(
       (item) => `
@@ -493,7 +805,7 @@ function renderChallengeDetail() {
       `
     )
     .join("");
-  const catalogGroups = groupCatalogItems(challenge);
+  const catalogColumns = splitCatalogColumns(challenge);
   challengeDetail.innerHTML = `
     <div class="hero-banner">
       <div class="badge-row">
@@ -508,6 +820,10 @@ function renderChallengeDetail() {
           <strong>${formatDate(challenge.start)} - ${formatDate(challenge.end)}</strong>
         </div>
         <div class="hero-stat">
+          <span class="hero-stat-label">Do konce</span>
+          <strong>${daysRemaining(challenge.end)} dní</strong>
+        </div>
+        <div class="hero-stat">
           <span class="hero-stat-label">Stav</span>
           <strong>${getStateLabel(challenge.state)}</strong>
         </div>
@@ -518,71 +834,107 @@ function renderChallengeDetail() {
       </div>
     </div>
 
-    ${
-      showJoinDecision
-        ? `
-          <div class="join-decision-card">
-            <div>
-              <p class="eyebrow">Další krok</p>
-              <h3>Chceš se do této výzvy zapojit?</h3>
-              <p class="muted">
-                Když se přihlásíš jako účastník, odemkne se ti osobní dashboard, vlastní cíle a zápis aktivit.
-                Pokud zatím nechceš soutěžit, můžeš pokračovat jen v režimu nahlížení.
-              </p>
-            </div>
-            <div class="button-row">
-              <button id="joinChallengeButton">Zapojit se do výzvy</button>
-              <button class="secondary" id="stayViewerButton">Zůstat jen u přehledu</button>
-            </div>
-          </div>
-        `
-        : ""
-    }
+    <div class="rule-box weekly-bonus-box weekly-bonus-box-wide">
+      <div class="weekly-bonus-header">
+        <div>
+          <p class="eyebrow">Bonus pro tento týden</p>
+          <h3>${weeklyBonus ? `${getActivityEmoji(weeklyBonus.activityType)} ${getActivityConfig(challenge, weeklyBonus.activityType)?.label ?? weeklyBonus.activityType}` : "Týdenní bonus není nastaven"}</h3>
+        </div>
+        ${weeklyBonus ? `<span class="bonus-pill">+${weeklyBonus.bonusPoints} bodů</span>` : ""}
+      </div>
 
-    <div class="detail-grid">
-      <div class="stack">
-        <div class="score-card score-card-soft">
-          <h3>Detail výzvy</h3>
-          <div class="stat-row"><span>Start</span><strong>${formatDate(challenge.start)}</strong></div>
-          <div class="stat-row"><span>Konec</span><strong>${formatDate(challenge.end)}</strong></div>
-          <div class="stat-row"><span>Stav</span><strong>${getStateLabel(challenge.state)}</strong></div>
-          <div class="stat-row"><span>Účastníci</span><strong>${challenge.participantIds.length}</strong></div>
+      ${
+        weeklyBonus
+          ? `
+            <div class="bonus-summary">
+              <p><strong>Platnost:</strong> ${weeklyBonus.weekLabel}</p>
+              <p>${weeklyBonus.note}</p>
+            </div>
+          `
+          : `<div class="empty-state">Admin zatím nenastavil žádnou bonusovou aktivitu na tento týden.</div>`
+      }
+
+      ${
+        isAdmin
+          ? `
+            <form id="weeklyBonusForm" class="weekly-bonus-form">
+              <label>
+                Týden
+                <input type="text" name="weekLabel" value="${weeklyBonus?.weekLabel ?? ""}" placeholder="Např. 17. - 23. března 2026" required />
+              </label>
+              <label>
+                Bonusová aktivita
+                <select name="activityType" required>
+                  ${getCatalog(challenge)
+                    .map(
+                      (item) =>
+                        `<option value="${item.key}" ${weeklyBonus?.activityType === item.key ? "selected" : ""}>${getActivityEmoji(item.key)} ${item.label}</option>`
+                    )
+                    .join("")}
+                </select>
+              </label>
+              <label>
+                Bonusové body
+                <input type="number" name="bonusPoints" min="1" step="1" value="${weeklyBonus?.bonusPoints ?? 10}" required />
+              </label>
+              <label>
+                Popis bonusu
+                <input type="text" name="note" value="${weeklyBonus?.note ?? ""}" placeholder="Např. První splnění v týdnu přidá extra body." required />
+              </label>
+              <button type="submit">Uložit bonus týdne</button>
+            </form>
+          `
+          : ""
+      }
+    </div>
+
+    <div class="rule-box activity-catalog activity-catalog-wide">
+      <h3>Katalog aktivit</h3>
+      <div class="catalog-columns">
+        <div class="catalog-group">
+          <div class="catalog-group-header">
+            <h4>Sportovní aktivity</h4>
+            <span class="muted">${catalogColumns.sport.length} aktivit</span>
+          </div>
+          <div class="catalog-cards">
+            ${catalogColumns.sport
+              .map(
+                (item) => `
+                  <div class="catalog-card">
+                    <div class="catalog-card-top">
+                      <p><strong>${getActivityEmoji(item.key)} ${item.label}</strong></p>
+                      <span class="catalog-unit">${getUnitLabel(item.unit)}</span>
+                    </div>
+                    <span class="catalog-limit">${item.limit}</span>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
         </div>
 
-        <div class="rule-box activity-catalog">
-          <h3>Katalog aktivit</h3>
-          <div class="catalog-groups">
-          ${Object.entries(catalogGroups)
-            .map(
-              ([category, items]) => `
-                <div class="catalog-group">
-                  <div class="catalog-group-header">
-                    <h4>${category}</h4>
-                    <span class="muted">${items.length} aktivit</span>
+        <div class="catalog-group">
+          <div class="catalog-group-header">
+            <h4>Kultura</h4>
+            <span class="muted">${catalogColumns.culture.length} aktivit</span>
+          </div>
+          <div class="catalog-cards">
+            ${catalogColumns.culture
+              .map(
+                (item) => `
+                  <div class="catalog-card">
+                    <div class="catalog-card-top">
+                      <p><strong>${getActivityEmoji(item.key)} ${item.label}</strong></p>
+                      <span class="catalog-unit">${getUnitLabel(item.unit)}</span>
+                    </div>
+                    <span class="catalog-limit">${item.limit}</span>
                   </div>
-                  <div class="catalog-cards">
-                    ${items
-                      .map(
-                        (item) => `
-                          <div class="catalog-card">
-                            <div class="catalog-card-top">
-                              <p><strong>${getActivityEmoji(item.key)} ${item.label}</strong></p>
-                              <span class="catalog-unit">${getUnitLabel(item.unit)}</span>
-                            </div>
-                            <span class="catalog-limit">${item.limit}</span>
-                          </div>
-                        `
-                      )
-                      .join("")}
-                  </div>
-                </div>
-              `
-            )
-            .join("")}
+                `
+              )
+              .join("")}
           </div>
         </div>
       </div>
-
     </div>
 
     <div class="rule-box rule-box-text">
@@ -623,19 +975,346 @@ function renderRecentActivities() {
   recentActivities.innerHTML = items || `<div class="empty-state">Zatím neexistuje žádný zápis.</div>`;
 }
 
-function renderPersonalPage() {
+function renderAdminPage() {
   const challenge = getChallenge(state.selectedChallengeId);
   const currentUser = getUser(state.sessionUserId);
-  const joined = isParticipant(challenge.id, currentUser.id);
+  const challengeActivities = getChallengeActivities(challenge.id);
   const leaderboardRows = getLeaderboard(challenge.id);
-  const personalRank = leaderboardRows.findIndex((entry) => entry.user.id === currentUser.id) + 1;
-  const personalPoints = leaderboardRows.find((entry) => entry.user.id === currentUser.id)?.points ?? 0;
-  const personalMedal = getMedalForRank(personalRank);
-  const personalGoal = getPersonalGoal(currentUser.id, challenge.id);
-  const goalProgress = personalGoal ? Math.min((personalPoints / personalGoal.targetPoints) * 100, 100) : 0;
-  const userActivities = getUserChallengeActivities(challenge.id, currentUser.id)
-    .sort((a, b) => new Date(`${b.date}T00:00:00`) - new Date(`${a.date}T00:00:00`));
-  const chartMax = Math.max(...leaderboardRows.map((entry) => entry.points), 1);
+  const totalPoints = leaderboardRows.reduce((sum, entry) => sum + entry.points, 0);
+  const latestActivities = [...challengeActivities].sort(
+    (a, b) => new Date(`${b.date}T00:00:00`) - new Date(`${a.date}T00:00:00`)
+  );
+  const participants = leaderboardRows.map((entry, index) => {
+    const records = getUserChallengeActivities(challenge.id, entry.user.id).length;
+    return { ...entry, rank: index + 1, records };
+  });
+  const catalog = getCatalog(challenge);
+  const selectedParticipant = getAdminSelectedParticipant(challenge.id);
+  const selectedMetrics = selectedParticipant ? getDashboardMetrics(challenge.id, selectedParticipant.id) : null;
+  const selectedActivities = selectedParticipant
+    ? getUserChallengeActivities(challenge.id, selectedParticipant.id).sort(
+        (a, b) => new Date(`${b.date}T00:00:00`) - new Date(`${a.date}T00:00:00`)
+      )
+    : [];
+
+  adminPage.innerHTML = `
+    <section class="dashboard-page admin-page">
+      <div class="dashboard-hero admin-hero">
+        <div class="personal-card-header">
+          <div class="inline-row">
+            ${createAvatarMarkup(currentUser, "avatar-large")}
+            <div>
+              <p class="eyebrow">Administrátorský pohled</p>
+              <h2>${challenge.title}</h2>
+              <p class="muted">Správa účastníků, zápisů a bonusů pro aktuální výzvu.</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            ${createBadge("Admin workspace")}
+            ${createBadge(`${challenge.participantIds.length} účastníků`, challenge.type === "summer" ? "summer" : "winter")}
+          </div>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="dashboard-stat dashboard-stat-primary">
+            <span class="personal-stat-label">Účastníci</span>
+            <strong>${challenge.participantIds.length}</strong>
+          </div>
+          <div class="dashboard-stat">
+            <span class="personal-stat-label">Zápisy</span>
+            <strong>${challengeActivities.length}</strong>
+          </div>
+          <div class="dashboard-stat">
+            <span class="personal-stat-label">Body celkem</span>
+            <strong>${Math.round(totalPoints * 10) / 10} b</strong>
+          </div>
+          <div class="dashboard-stat">
+            <span class="personal-stat-label">Auditní záznamy</span>
+            <strong>${state.auditLog.filter((entry) => entry.challengeId === challenge.id).length}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="score-card personal-card">
+          <h3>Rychlý admin zápis za účastníka</h3>
+          <form id="adminActivityForm">
+            <label>
+              Účastník
+              <select name="userId" required>
+                ${challenge.participantIds
+                  .map((userId) => {
+                    const user = getUser(userId);
+                    return `<option value="${user.id}" ${selectedParticipant?.id === user.id ? "selected" : ""}>${user.name}</option>`;
+                  })
+                  .join("")}
+              </select>
+            </label>
+            <label>
+              Datum aktivity
+              <input type="date" name="date" min="${challenge.start}" max="${challenge.end}" value="${today}" required />
+            </label>
+            <label>
+              Typ aktivity
+              <select name="type" id="adminActivityTypeSelect" required>
+                ${getCatalog(challenge)
+                  .map(
+                    (item) =>
+                      `<option value="${item.key}" data-unit-label="${getUnitLabel(item.unit)}">${getActivityEmoji(item.key)} ${item.label} (${getUnitLabel(item.unit)})</option>`
+                  )
+                  .join("")}
+              </select>
+            </label>
+            <label id="adminActivityValueLabel">
+              Hodnota (${getUnitLabel(getCatalog(challenge)[0].unit)})
+              <input type="number" step="0.1" min="0.1" name="value" value="5" required />
+            </label>
+            <button type="submit">Zapsat aktivitu jako admin</button>
+          </form>
+        </div>
+
+        <div class="score-card personal-card">
+          <h3>Účastníci a výkon</h3>
+          <div class="admin-participant-grid">
+            ${participants
+              .map(
+                (entry) => `
+                  <button class="admin-participant-card admin-participant-button ${selectedParticipant?.id === entry.user.id ? "active" : ""}" type="button" data-admin-participant-id="${entry.user.id}">
+                    <div class="admin-participant-header">
+                      <div class="inline-row">
+                        ${createAvatarMarkup(entry.user)}
+                        <div>
+                          <p><strong>${entry.user.name}</strong></p>
+                          <p class="explanation">${entry.user.role === "admin" ? "Administrátor" : "Účastník"}</p>
+                        </div>
+                      </div>
+                      <span class="badge">#${entry.rank}</span>
+                    </div>
+                    <div class="admin-participant-stats">
+                      <div><span class="muted">Body</span><strong>${entry.points} b</strong></div>
+                      <div><span class="muted">Zápisy</span><strong>${entry.records}</strong></div>
+                    </div>
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="score-card dashboard-wide personal-card">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Krok 2</p>
+              <h3>${selectedParticipant ? `Detail účastníka: ${selectedParticipant.name}` : "Vyber účastníka"}</h3>
+            </div>
+            <p class="muted">${selectedParticipant ? "Tady admin vidí osobní přehled a všechny zápisy vybraného účastníka." : "Nejdřív klikni na účastníka nahoře. Potom se otevře detail s možností upravovat všechny jeho zápisy."}</p>
+          </div>
+          ${
+            selectedParticipant && selectedMetrics
+              ? `
+                <div class="admin-detail-shell">
+                  <div class="admin-detail-toolbar">
+                    <button class="secondary" type="button" id="adminBackToParticipants">Zpět na seznam účastníků</button>
+                  </div>
+
+                  <div class="admin-dashboard-card">
+                    <div class="admin-dashboard-top">
+                      <div class="inline-row">
+                        ${createAvatarMarkup(selectedParticipant)}
+                        <div>
+                          <p><strong>${selectedParticipant.name}</strong></p>
+                          <p class="explanation">${selectedParticipant.role === "admin" ? "Administrátor" : "Účastník"}</p>
+                        </div>
+                      </div>
+                      <span class="badge">${selectedMetrics.personalMedal ? `${selectedMetrics.personalMedal} ` : ""}#${selectedMetrics.personalRank || "-"}</span>
+                    </div>
+                    <div class="admin-dashboard-stats admin-dashboard-stats-compact">
+                      <div><span class="muted">Body</span><strong>${selectedMetrics.personalPoints} b</strong></div>
+                      <div><span class="muted">Zápisy</span><strong>${selectedMetrics.userActivities.length}</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="admin-record-list">
+                    ${
+                      selectedActivities.length
+                        ? selectedActivities
+                            .map((activity) => {
+                              const config = getActivityConfig(challenge, activity.type);
+                              return `
+                                <div class="admin-record-row">
+                                  <div class="admin-record-main">
+                                    ${createAvatarMarkup(selectedParticipant)}
+                                    <div>
+                                      <p><strong>${selectedParticipant.name}</strong> · ${getActivityEmoji(activity.type)} ${config.label}</p>
+                                      <p class="explanation">${activity.value} ${config.unit} · ${formatDate(activity.date)} · ${calculatePoints(challenge, activity)} bodů</p>
+                                    </div>
+                                  </div>
+                                  <form class="admin-record-form" data-activity-id="${activity.id}">
+                                    <label>
+                                      Datum
+                                      <input type="date" name="date" min="${challenge.start}" max="${challenge.end}" value="${activity.date}" required />
+                                    </label>
+                                    <label>
+                                      Aktivita
+                                      <select name="type">
+                                        ${catalog
+                                          .map(
+                                            (item) =>
+                                              `<option value="${item.key}" ${item.key === activity.type ? "selected" : ""}>${getActivityEmoji(item.key)} ${item.label}</option>`
+                                          )
+                                          .join("")}
+                                      </select>
+                                    </label>
+                                    <label>
+                                      Hodnota
+                                      <input type="number" step="0.1" min="0.1" name="value" value="${activity.value}" required />
+                                    </label>
+                                    <input type="hidden" name="userId" value="${selectedParticipant.id}" />
+                                    <div class="button-row admin-record-actions">
+                                      <button type="submit">Uložit změny</button>
+                                      <button class="secondary admin-delete-button" type="button" data-activity-id="${activity.id}">Smazat</button>
+                                    </div>
+                                  </form>
+                                </div>
+                              `;
+                            })
+                            .join("")
+                        : `<div class="empty-state">Vybraný účastník zatím nemá žádné zápisy.</div>`
+                    }
+                  </div>
+
+                  <div class="admin-detail-actions">
+                    <button type="button" id="adminAddActivityForParticipant">Přidat aktivitu</button>
+                  </div>
+                </div>
+              `
+              : `<div class="empty-state">Vyber účastníka ze seznamu. Po otevření detailu uvidíš všechny jeho zápisy a můžeš je upravovat.</div>`
+          }
+        </div>
+
+        <div class="score-card dashboard-wide personal-card">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Nastavení výzvy</p>
+              <h3>Pravidla a katalog aktivit</h3>
+            </div>
+            <p class="muted">Změny se okamžitě propsají do detailu výzvy i formulářů.</p>
+          </div>
+
+          <form id="challengeRulesForm">
+            <label>
+              Pravidla výzvy
+              <textarea name="rules" rows="3">${challenge.rules}</textarea>
+            </label>
+            <button type="submit">Uložit pravidla</button>
+          </form>
+
+          <div class="admin-catalog-editor">
+            ${catalog
+              .map(
+                (item) => `
+                  <form class="admin-catalog-form" data-activity-key="${item.key}">
+                    <div class="admin-catalog-header">
+                      <div>
+                        <p><strong>${getActivityEmoji(item.key)} ${item.label}</strong></p>
+                        <p class="explanation">${item.key}</p>
+                      </div>
+                      <span class="badge">${item.category}</span>
+                    </div>
+                    <div class="admin-catalog-grid">
+                      <label>
+                        Název
+                        <input type="text" name="label" value="${item.label}" required />
+                      </label>
+                      <label>
+                        Kategorie
+                        <input type="text" name="category" value="${item.category}" required />
+                      </label>
+                      <label>
+                        Jednotka
+                        <select name="unit">
+                          ${["km", "min", "návštěva", "vstup"].map((unit) => `<option value="${unit}" ${unit === item.unit ? "selected" : ""}>${unit}</option>`).join("")}
+                        </select>
+                      </label>
+                      <label>
+                        Index
+                        <input type="number" step="0.01" min="0" name="index" value="${item.index}" required />
+                      </label>
+                      <label>
+                        Limit text
+                        <input type="text" name="limit" value="${item.limit}" required />
+                      </label>
+                      <label>
+                        Max hodnota
+                        <input type="number" step="0.1" min="0" name="max" value="${item.max ?? ""}" placeholder="Bez omezení" />
+                      </label>
+                    </div>
+                    <div class="button-row admin-catalog-actions">
+                      <button type="submit">Uložit aktivitu</button>
+                      <button class="secondary admin-catalog-delete-button" type="button" data-activity-key="${item.key}">Smazat aktivitu</button>
+                    </div>
+                  </form>
+                `
+              )
+              .join("")}
+          </div>
+
+          <form id="adminCatalogCreateForm" class="admin-catalog-form admin-catalog-create-form">
+            <div class="admin-catalog-header">
+              <div>
+                <p><strong>Přidat novou aktivitu</strong></p>
+                <p class="explanation">Nová položka se okamžitě objeví v katalogu i ve formulářích pro zapisování aktivit.</p>
+              </div>
+              <span class="badge">Nová položka</span>
+            </div>
+            <div class="admin-catalog-grid">
+              <label>
+                Klíč aktivity
+                <input type="text" name="key" placeholder="napr. yoga-class" required />
+              </label>
+              <label>
+                Název
+                <input type="text" name="label" placeholder="Např. Jóga" required />
+              </label>
+              <label>
+                Kategorie
+                <input type="text" name="category" placeholder="Např. Sportovní aktivity" required />
+              </label>
+              <label>
+                Jednotka
+                <select name="unit">
+                  ${["km", "min", "návštěva", "vstup"].map((unit) => `<option value="${unit}">${unit}</option>`).join("")}
+                </select>
+              </label>
+              <label>
+                Index
+                <input type="number" step="0.01" min="0" name="index" value="1" required />
+              </label>
+              <label>
+                Limit text
+                <input type="text" name="limit" placeholder="Např. Bez omezení" required />
+              </label>
+              <label>
+                Max hodnota
+                <input type="number" step="0.1" min="0" name="max" placeholder="Bez omezení" />
+              </label>
+            </div>
+            <div class="button-row admin-catalog-actions">
+              <button type="submit">Přidat aktivitu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  `;
+
+  bindAdminActions();
+}
+
+function renderPersonalPage() {
+  const currentUser = getUser(state.sessionUserId);
+  const { challenge, joined, leaderboardRows, personalRank, personalPoints, personalMedal, userActivities, chartMax } =
+    getDashboardMetrics(state.selectedChallengeId, currentUser.id);
 
   const personalActivityItems = userActivities
     .map((activity) => {
@@ -692,41 +1371,6 @@ function renderPersonalPage() {
       </div>
 
       <div class="dashboard-grid">
-        <div class="score-card personal-card goal-panel">
-          <h3>Moje osobní výzva</h3>
-          <div class="goal-card">
-            ${
-              personalGoal
-                ? `
-                  <div class="goal-summary">
-                    <div>
-                      <p><strong>Cíl: ${personalGoal.targetPoints} bodů</strong></p>
-                      <p class="explanation">${personalGoal.note || "Bez doplňující poznámky."}</p>
-                    </div>
-                    <span class="badge">${Math.round(goalProgress)} % splněno</span>
-                  </div>
-                  <div class="goal-progress-track">
-                    <div class="goal-progress-bar" style="width:${goalProgress}%"></div>
-                  </div>
-                  <p class="explanation">Aktuálně máš ${personalPoints} bodů z cílových ${personalGoal.targetPoints} bodů.</p>
-                `
-                : `<div class="empty-state">Zatím nemáš nastavenou osobní výzvu pro tuto soutěž.</div>`
-            }
-
-            <form id="personalGoalForm">
-              <label>
-                Můj cílový počet bodů
-                <input type="number" name="targetPoints" min="1" step="1" value="${personalGoal?.targetPoints ?? 60}" required />
-              </label>
-              <label>
-                Moje poznámka k cíli
-                <input type="text" name="note" value="${personalGoal?.note ?? ""}" placeholder="Např. dostat se do top 3" />
-              </label>
-              <button type="submit">Uložit osobní výzvu</button>
-            </form>
-          </div>
-        </div>
-
         <div class="score-card personal-card activity-panel">
           <h3>Moje zadání do výzvy</h3>
           ${
@@ -823,13 +1467,6 @@ function bindPersonalActions() {
     });
   }
 
-  const stayViewerButton = document.querySelector("#stayViewerButton");
-  if (stayViewerButton) {
-    stayViewerButton.addEventListener("click", () => {
-      document.querySelector("#challengeDetail")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
-
   const activityForm = document.querySelector("#activityForm");
   if (activityForm) {
     const activityTypeSelect = document.querySelector("#activityTypeSelect");
@@ -886,16 +1523,21 @@ function bindPersonalActions() {
     });
   }
 
-  const personalGoalForm = document.querySelector("#personalGoalForm");
-  if (personalGoalForm) {
-    personalGoalForm.addEventListener("submit", (event) => {
+  const weeklyBonusForm = document.querySelector("#weeklyBonusForm");
+  if (weeklyBonusForm) {
+    weeklyBonusForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
-      const targetPoints = Number(formData.get("targetPoints"));
-      const note = String(formData.get("note") || "").trim();
+      const activityType = String(formData.get("activityType"));
+      const bonusPoints = Number(formData.get("bonusPoints"));
+      const weekLabel = String(formData.get("weekLabel")).trim();
+      const note = String(formData.get("note")).trim();
+      const activityConfig = getActivityConfig(challenge, activityType);
 
-      state.personalGoals[getPersonalGoalKey(currentUser.id, challenge.id)] = {
-        targetPoints,
+      state.weeklyBonuses[challenge.id] = {
+        activityType,
+        bonusPoints,
+        weekLabel,
         note
       };
 
@@ -903,13 +1545,285 @@ function bindPersonalActions() {
         id: crypto.randomUUID(),
         challengeId: challenge.id,
         actorId: currentUser.id,
-        message: `${currentUser.name} si nastavil(a) osobní výzvu na ${targetPoints} bodů`,
+        message: `${currentUser.name} nastavil(a) bonus týdne: ${activityConfig.label} za +${bonusPoints} bodů`,
         createdAt: `${today} 12:00`
       });
 
       render();
     });
   }
+}
+
+function bindAdminActions() {
+  const challenge = getChallenge(state.selectedChallengeId);
+  const currentUser = getUser(state.sessionUserId);
+  const adminActivityForm = document.querySelector("#adminActivityForm");
+  const challengeRulesForm = document.querySelector("#challengeRulesForm");
+  const adminCatalogCreateForm = document.querySelector("#adminCatalogCreateForm");
+  const addActivityForParticipantButton = document.querySelector("#adminAddActivityForParticipant");
+
+  document.querySelectorAll("[data-admin-participant-id]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.adminSelectedParticipantId = button.dataset.adminParticipantId;
+      render();
+    });
+  });
+
+  document.querySelector("#adminBackToParticipants")?.addEventListener("click", () => {
+    state.adminSelectedParticipantId = null;
+    render();
+  });
+
+  addActivityForParticipantButton?.addEventListener("click", () => {
+    const participant = getAdminSelectedParticipant(challenge.id);
+    if (!participant || !adminActivityForm) {
+      return;
+    }
+
+    const userSelect = adminActivityForm.querySelector('select[name="userId"]');
+    if (userSelect) {
+      userSelect.value = participant.id;
+    }
+
+    adminActivityForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    adminActivityForm.querySelector('input[name="date"]')?.focus();
+  });
+
+  if (adminActivityForm) {
+    const activityTypeSelect = document.querySelector("#adminActivityTypeSelect");
+    const activityValueLabel = document.querySelector("#adminActivityValueLabel");
+
+    const syncValueLabel = () => {
+      const selectedOption = activityTypeSelect.options[activityTypeSelect.selectedIndex];
+      activityValueLabel.childNodes[0].textContent = `Hodnota (${selectedOption.dataset.unitLabel})`;
+    };
+
+    activityTypeSelect.addEventListener("change", syncValueLabel);
+    syncValueLabel();
+
+    adminActivityForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const type = String(formData.get("type"));
+      const value = Number(formData.get("value"));
+      const date = String(formData.get("date"));
+      const userId = String(formData.get("userId"));
+      const participant = getUser(userId);
+      const config = getActivityConfig(challenge, type);
+
+      if (date < challenge.start || date > challenge.end) {
+        window.alert("Datum musí být v rámci trvání výzvy.");
+        return;
+      }
+
+      if (config.max && value > config.max) {
+        window.alert(`Pro aktivitu ${config.label} je maximální hodnota ${config.max} ${config.unit}.`);
+        return;
+      }
+
+      const activity = {
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        userId,
+        type,
+        value,
+        date,
+        createdAt: `${today} 12:00`,
+        createdBy: currentUser.id
+      };
+
+      state.activities.unshift(activity);
+      state.auditLog.unshift({
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        actorId: currentUser.id,
+        message: `${currentUser.name} přidal(a) zápis za ${participant.name}: ${config.label} (${value} ${config.unit})`,
+        createdAt: `${today} 12:00`
+      });
+
+      render();
+    });
+  }
+
+  challengeRulesForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const rules = String(new FormData(event.currentTarget).get("rules")).trim();
+    challenge.rules = rules;
+    state.auditLog.unshift({
+      id: crypto.randomUUID(),
+      challengeId: challenge.id,
+      actorId: currentUser.id,
+      message: `${currentUser.name} upravil(a) pravidla výzvy`,
+      createdAt: `${today} 12:00`
+    });
+    render();
+  });
+
+  document.querySelectorAll(".admin-catalog-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const activityKey = event.currentTarget.dataset.activityKey;
+      const currentCatalog = getCatalog(challenge).map((item) => ({ ...item }));
+      const itemIndex = currentCatalog.findIndex((item) => item.key === activityKey);
+      if (itemIndex === -1) {
+        return;
+      }
+
+      currentCatalog[itemIndex] = {
+        ...currentCatalog[itemIndex],
+        label: String(formData.get("label")).trim(),
+        category: String(formData.get("category")).trim(),
+        unit: String(formData.get("unit")),
+        index: Number(formData.get("index")),
+        limit: String(formData.get("limit")).trim(),
+        max: formData.get("max") === "" ? null : Number(formData.get("max"))
+      };
+
+      state.catalogOverrides[challenge.id] = currentCatalog;
+      state.auditLog.unshift({
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        actorId: currentUser.id,
+        message: `${currentUser.name} upravil(a) katalogovou položku ${currentCatalog[itemIndex].label}`,
+        createdAt: `${today} 12:00`
+      });
+      render();
+    });
+  });
+
+  adminCatalogCreateForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const currentCatalog = getCatalog(challenge).map((item) => ({ ...item }));
+    const key = String(formData.get("key")).trim().toLowerCase();
+
+    if (!/^[a-z0-9-]+$/.test(key)) {
+      window.alert("Klíč aktivity může obsahovat jen malá písmena, čísla a pomlčky.");
+      return;
+    }
+
+    if (currentCatalog.some((item) => item.key === key)) {
+      window.alert("Aktivita s tímto klíčem už v katalogu existuje.");
+      return;
+    }
+
+    const newItem = {
+      key,
+      label: String(formData.get("label")).trim(),
+      category: String(formData.get("category")).trim(),
+      unit: String(formData.get("unit")),
+      index: Number(formData.get("index")),
+      limit: String(formData.get("limit")).trim(),
+      max: formData.get("max") === "" ? null : Number(formData.get("max"))
+    };
+
+    state.catalogOverrides[challenge.id] = [...currentCatalog, newItem];
+    state.auditLog.unshift({
+      id: crypto.randomUUID(),
+      challengeId: challenge.id,
+      actorId: currentUser.id,
+      message: `${currentUser.name} přidal(a) katalogovou položku ${newItem.label}`,
+      createdAt: `${today} 12:00`
+    });
+    render();
+  });
+
+  document.querySelectorAll(".admin-catalog-delete-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const activityKey = button.dataset.activityKey;
+      const currentCatalog = getCatalog(challenge).map((item) => ({ ...item }));
+      const itemToDelete = currentCatalog.find((item) => item.key === activityKey);
+
+      if (!itemToDelete) {
+        return;
+      }
+
+      const hasExistingRecords = getChallengeActivities(challenge.id).some((activity) => activity.type === activityKey);
+      if (hasExistingRecords) {
+        window.alert("Tuto aktivitu nelze smazat, protože už má ve výzvě existující zápisy.");
+        return;
+      }
+
+      state.catalogOverrides[challenge.id] = currentCatalog.filter((item) => item.key !== activityKey);
+      state.auditLog.unshift({
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        actorId: currentUser.id,
+        message: `${currentUser.name} smazal(a) katalogovou položku ${itemToDelete.label}`,
+        createdAt: `${today} 12:00`
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll(".admin-record-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const activityId = event.currentTarget.dataset.activityId;
+      const activity = state.activities.find((item) => item.id === activityId);
+      if (!activity) {
+        return;
+      }
+
+      const formData = new FormData(event.currentTarget);
+      const type = String(formData.get("type"));
+      const value = Number(formData.get("value"));
+      const date = String(formData.get("date"));
+      const userId = String(formData.get("userId"));
+      const config = getActivityConfig(challenge, type);
+
+      if (date < challenge.start || date > challenge.end) {
+        window.alert("Datum musí být v rámci trvání výzvy.");
+        return;
+      }
+
+      if (config.max && value > config.max) {
+        window.alert(`Pro aktivitu ${config.label} je maximální hodnota ${config.max} ${config.unit}.`);
+        return;
+      }
+
+      activity.userId = userId;
+      activity.type = type;
+      activity.value = value;
+      activity.date = date;
+      activity.createdBy = currentUser.id;
+
+      state.auditLog.unshift({
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        actorId: currentUser.id,
+        message: `${currentUser.name} upravil(a) zápis ${activityId} uživatele ${getUser(userId).name} na ${config.label} (${value} ${config.unit})`,
+        createdAt: `${today} 12:00`
+      });
+
+      render();
+    });
+  });
+
+  document.querySelectorAll(".admin-delete-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const activityId = button.dataset.activityId;
+      const activityIndex = state.activities.findIndex((activity) => activity.id === activityId);
+      if (activityIndex === -1) {
+        return;
+      }
+
+      const [removedActivity] = state.activities.splice(activityIndex, 1);
+      const activityOwner = getUser(removedActivity.userId);
+      const config = getActivityConfig(challenge, removedActivity.type);
+
+      state.auditLog.unshift({
+        id: crypto.randomUUID(),
+        challengeId: challenge.id,
+        actorId: currentUser.id,
+        message: `${currentUser.name} smazal(a) zápis uživatele ${activityOwner.name}: ${config.label} (${removedActivity.value} ${config.unit})`,
+        createdAt: `${today} 12:00`
+      });
+
+      render();
+    });
+  });
 }
 
 function renderLeaderboard() {
@@ -965,18 +1879,24 @@ function renderAuditLog() {
 function render() {
   renderAuth();
   renderSession();
+  renderDecisionPage();
   renderViewTabs();
 
   if (!state.sessionUserId) {
     return;
   }
 
+  const blockedByDecision = requiresAccessDecision();
   const canAccessPersonalDashboard = isParticipant(state.selectedChallengeId, state.sessionUserId);
+  const adminUser = isAdmin();
   const isOverview = state.currentView === "overview";
-  overviewPage.classList.toggle("hidden", !isOverview);
-  personalPage.classList.toggle("hidden", isOverview || !canAccessPersonalDashboard);
-  document.querySelector(".panel-side").classList.toggle("hidden", !isOverview);
-  document.querySelector(".panel-main").classList.toggle("panel-main-full", !isOverview);
+  const isAdminView = state.currentView === "admin";
+  decisionPage.classList.toggle("hidden", !blockedByDecision);
+  overviewPage.classList.toggle("hidden", blockedByDecision || !isOverview);
+  personalPage.classList.toggle("hidden", blockedByDecision || isOverview || isAdminView || !canAccessPersonalDashboard);
+  adminPage.classList.toggle("hidden", blockedByDecision || !isAdminView || !adminUser);
+  document.querySelector(".panel-side").classList.toggle("hidden", blockedByDecision || !isOverview);
+  document.querySelector(".panel-main").classList.toggle("panel-main-full", blockedByDecision || !isOverview);
 
   if (isOverview) {
     renderChallengeList();
@@ -984,6 +1904,8 @@ function render() {
     renderLeaderboard();
     renderRecentActivities();
     renderAuditLog();
+  } else if (isAdminView && adminUser) {
+    renderAdminPage();
   } else if (canAccessPersonalDashboard) {
     renderPersonalPage();
   }
