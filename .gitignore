@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment variables — never commit these
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Drizzle
+db/migrations/meta/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Vercel
+.vercel
+
+# Claude Code local settings (machine-specific)
+.claude/
